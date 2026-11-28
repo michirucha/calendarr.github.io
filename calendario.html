@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendario de Adviento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- Pantalla de inicio: se toca para empezar la música -->
+  <div id="intro" class="intro" hidden>
+    <div class="ink-stage">
+      <div class="burst" aria-hidden="true"></div>
+      <svg class="ink" viewBox="0 0 200 110" role="img" aria-label="Logo de Batman">
+        <path class="bat-logo" d="M100 22 L112 2 L122 24 L150 14 L196 32 L200 62 L174 56 L160 76 L130 70 L120 108 L100 88 L80 108 L70 70 L40 76 L26 56 L0 62 L4 32 L50 14 L78 24 L88 2 Z"/>
+      </svg>
+      <h1 class="intro-title">
+        <span style="--i:0">Calendario</span>
+        <span style="--i:1">de</span>
+        <span style="--i:2">Adviento</span>
+      </h1>
+      <p class="intro-small">Diciembre · del 1 al 31</p>
+    </div>
+  </div>
+
+  <!-- Música navideña: coloca tu archivo en esta carpeta con el nombre musica.mp3 -->
+  <audio id="bgm" src="musica.mp3" loop preload="auto"></audio>
+
+  <button id="fsBtn" class="fs-btn" type="button">⛶ Pantalla completa</button>
+
+  <main class="page" id="page">
+    <div class="board">
+      <section class="side" id="leftSide"></section>
+
+      <section class="center">
+        <div class="ribbon">
+          <p class="ribbon-small">Diciembre</p>
+          <p class="ribbon-big">Un regalo<br>cada día</p>
+          <p class="ribbon-small">del 1 al 31</p>
+        </div>
+      </section>
+
+      <section class="side" id="rightSide"></section>
+    </div>
+    <div class="track" id="track" aria-hidden="true"></div>
+  </main>
+
+  <!-- Ventana del regalo -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dayLabel">
+      <button id="close" class="close" aria-label="Cerrar">✕</button>
+      <p id="dayLabel" class="day-label"></p>
+
+      <div class="scene">
+        <div class="gift" id="gift">
+          <div class="face side right"></div>
+          <div class="face side left"></div>
+          <div class="face side back"></div>
+          <div class="face top"></div>
+          <div class="face bottom"></div>
+
+          <div class="icon" id="icon"></div>
+
+          <div class="face door" id="door">
+            <span class="ribbon-v"></span>
+            <span class="ribbon-h"></span>
+            <span class="bow">🎀</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="openBtn" class="open-btn">Abrir regalo 🎁</button>
+      <p id="msg" class="msg"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
